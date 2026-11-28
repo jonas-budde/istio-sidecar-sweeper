@@ -12,7 +12,14 @@ For every namespace with an `istio.io/rev` label (or `istio-injection=enabled`, 
 
 ## Install
 
-Download the archive for your platform from the [releases page](https://github.com/jonas-budde/istio-sidecar-sweeper/releases), extract `kubectl-istio_sweeper` and put it on your `PATH`. Then run `kubectl istio-sweeper`. Krew support is planned, not available yet.
+With [Krew](https://krew.sigs.k8s.io/):
+
+```bash
+kubectl krew install istio-sweeper
+kubectl istio-sweeper
+```
+
+Or download the archive for your platform from the [releases page](https://github.com/jonas-budde/istio-sidecar-sweeper/releases), extract `kubectl-istio_sweeper` and put it on your `PATH`.
 
 ## Usage
 

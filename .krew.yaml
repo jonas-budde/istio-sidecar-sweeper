@@ -1,0 +1,45 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: istio-sweeper
+spec:
+  version: {{ .TagName }}
+  homepage: https://github.com/jonas-budde/istio-sidecar-sweeper
+  shortDescription: Find and restart pods with outdated Istio sidecars
+  description: |
+    Finds pods whose Istio sidecar is out of date, for example after a canary
+    revision upgrade or a patch update of Istio, and restarts their
+    Deployments, StatefulSets and DaemonSets one at a time. Restarts are a
+    dry run unless --apply is given. Use --provider azure (default) for the
+    AKS Istio add-on or --provider generic for upstream Istio.
+  platforms:
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    {{addURIAndSha "https://github.com/jonas-budde/istio-sidecar-sweeper/releases/download/{{ .TagName }}/kubectl-istio_sweeper_darwin_amd64.tar.gz" .TagName }}
+    bin: kubectl-istio_sweeper
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    {{addURIAndSha "https://github.com/jonas-budde/istio-sidecar-sweeper/releases/download/{{ .TagName }}/kubectl-istio_sweeper_darwin_arm64.tar.gz" .TagName }}
+    bin: kubectl-istio_sweeper
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    {{addURIAndSha "https://github.com/jonas-budde/istio-sidecar-sweeper/releases/download/{{ .TagName }}/kubectl-istio_sweeper_linux_amd64.tar.gz" .TagName }}
+    bin: kubectl-istio_sweeper
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    {{addURIAndSha "https://github.com/jonas-budde/istio-sidecar-sweeper/releases/download/{{ .TagName }}/kubectl-istio_sweeper_linux_arm64.tar.gz" .TagName }}
+    bin: kubectl-istio_sweeper
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    {{addURIAndSha "https://github.com/jonas-budde/istio-sidecar-sweeper/releases/download/{{ .TagName }}/kubectl-istio_sweeper_windows_amd64.tar.gz" .TagName }}
+    bin: kubectl-istio_sweeper.exe

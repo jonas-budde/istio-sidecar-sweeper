@@ -32,3 +32,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes
+      - name: Update new version in krew-index
+        uses: rajatjindal/krew-release-bot@v0.0.51
